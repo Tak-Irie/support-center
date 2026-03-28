@@ -36,3 +36,4 @@ pnpm biome check .         # lint + format チェック
 - CSS は CSS Modules を使用（Tailwind 不使用）
 - 外部サービス（MCP, Vertex AI）はテストではモック
 - エージェントはタスクに応じて適切なモデルを選択（haiku: 検索, sonnet: 判断, opus: 回答生成）
+- 各 Phase の実装は「設計 → レビュー → 実装」フローで進める（`.claude/skills/implement.md`）

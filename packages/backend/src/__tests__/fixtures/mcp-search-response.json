@@ -1,0 +1,12 @@
+{
+	"jsonrpc": "2.0",
+	"id": 1,
+	"result": {
+		"content": [
+			{
+				"type": "text",
+				"text": "## Cloud Storage Overview\n\nCloud Storage is a service for storing your objects in Google Cloud. An object is an immutable piece of data consisting of a file of any format.\n\nYou store objects in containers called buckets. All buckets are associated with a project, and you can group your projects under an organization.\n\n### Key concepts\n- **Buckets**: Basic containers that hold your data.\n- **Objects**: Individual pieces of data that you store in Cloud Storage.\n- **IAM**: Controls access to your buckets and objects."
+			}
+		]
+	}
+}

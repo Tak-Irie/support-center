@@ -1,0 +1,17 @@
+{
+	"id": "msg_01XFDUDYJgAACzvnptvVoYEL",
+	"type": "message",
+	"role": "assistant",
+	"content": [
+		{
+			"type": "text",
+			"text": "Cloud Storage のバケットを作成するには、以下のコマンドを使用します。\n\n```bash\ngcloud storage buckets create gs://my-bucket --location=asia-northeast1\n```"
+		}
+	],
+	"model": "claude-haiku-4-5-20251001",
+	"stop_reason": "end_turn",
+	"usage": {
+		"input_tokens": 150,
+		"output_tokens": 80
+	}
+}

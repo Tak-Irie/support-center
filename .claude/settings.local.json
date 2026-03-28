@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "allow": [
+      "WebSearch",
+      "WebFetch(domain:developers.google.com)",
+      "WebFetch(domain:docs.cloud.google.com)",
+      "Bash(npm --version)",
+      "Bash(pnpm --version)",
+      "Bash(terraform --version)",
+      "Bash(gcloud --version)",
+      "Bash(ls /Users/tak/dev/support-center/packages/*/package.json)",
+      "Bash(ls /Users/tak/dev/support-center/packages/*/src/)",
+      "Bash(pnpm install:*)",
+      "Bash(pnpm -r typecheck)",
+      "Bash(pnpm biome:*)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(git:*)"
+    ]
+  }
+}

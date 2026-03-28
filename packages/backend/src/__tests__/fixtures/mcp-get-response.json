@@ -1,0 +1,12 @@
+{
+	"jsonrpc": "2.0",
+	"id": 2,
+	"result": {
+		"content": [
+			{
+				"type": "text",
+				"text": "# Create a Cloud Storage bucket\n\nTo create a bucket, use the `gcloud storage buckets create` command:\n\n```bash\ngcloud storage buckets create gs://BUCKET_NAME --location=LOCATION\n```\n\nReplace:\n- `BUCKET_NAME`: the name of the bucket\n- `LOCATION`: the location of the bucket (e.g., `asia-northeast1`)\n\nFor more information, see [Creating storage buckets](https://cloud.google.com/storage/docs/creating-buckets)."
+			}
+		]
+	}
+}
