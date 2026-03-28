@@ -229,8 +229,9 @@ support-center/
 | #   | タスク       | 詳細                                                                 |
 | --- | ------------ | -------------------------------------------------------------------- |
 | 15  | Dockerfile   | マルチステージビルド（フロントエンド → バックエンド → 統合イメージ） |
-| 16  | Terraform    | IAM / Artifact Registry / Cloud Run + Secret Manager / IAP           |
-| 17  | 初回デプロイ | イメージビルド → プッシュ → Cloud Run デプロイ → IAP 設定確認        |
+| 16  | CI           | GitHub Actions で typecheck + lint + test を実行                     |
+| 17  | Terraform    | IAM / Artifact Registry / Cloud Run + Secret Manager / IAP           |
+| 18  | 初回デプロイ | イメージビルド → プッシュ → Cloud Run デプロイ → IAP 設定確認        |
 
 ---
 
@@ -248,23 +249,33 @@ support-center/
 
 **フレームワーク**: Vitest
 
-| テストファイル                                      | 対象                                 |
-| --------------------------------------------------- | ------------------------------------ |
-| `backend/src/services/__tests__/mcp-client.test.ts` | MCP レスポンスパース、セッション管理 |
-| `backend/src/services/__tests__/llm.test.ts`        | モデルファクトリ、クライアント生成   |
-| `backend/src/agents/__tests__/orchestrator.test.ts` | タスク分割ロジック                   |
-| `backend/src/agents/__tests__/runner.test.ts`       | 並列実行、タイムアウト               |
-| `backend/src/agents/__tests__/synthesizer.test.ts`  | 回答統合                             |
-| `backend/src/routes/__tests__/ask.test.ts`          | ルート統合テスト                     |
-| `frontend/src/hooks/__tests__/useChat.test.ts`      | 状態管理ロジック                     |
+**方針**:
+- 単体テストは書かない。個々の関数の正しさは TypeScript の型定義で担保する
+- 結合テストを厚く書く。コンポーネント間の繋ぎ目を検証する
+- テストファースト: 実装前に期待する振る舞いをテストとして定義する
+- 外部サービス（MCP、Vertex AI）はモックする。モックレスポンスは実際の API レスポンスから取得した fixtures を使用する
+- E2E テストは MVP 対象外
+
+#### 結合テスト
+
+| テストファイル                                  | 結合点                                              |
+| ----------------------------------------------- | --------------------------------------------------- |
+| `backend/src/__tests__/pipeline.test.ts`        | POST /api/ask → Orchestrator → Runner → Synthesizer |
+| `backend/src/__tests__/mcp-integration.test.ts` | Runner → MCP Client（レスポンス受け渡し）           |
+| `backend/src/__tests__/llm-integration.test.ts` | Runner → LLM Service（呼び出しと結果構造化）        |
+| `frontend/src/__tests__/api.test.ts`            | Frontend → POST /api/ask（型整合）                  |
+
+#### fixtures
+
+- 配置: `packages/backend/src/__tests__/fixtures/`
+- 実際の API レスポンスから取得した JSON ファイルを使用
+- 型は `@support-center/shared` の型定義と一致させる
 
 | コマンド                      | 内容               |
 | ----------------------------- | ------------------ |
 | `pnpm -r test`                | 全テスト実行       |
 | `pnpm --filter backend test`  | バックエンドのみ   |
 | `pnpm --filter frontend test` | フロントエンドのみ |
-
-**方針**: 外部サービス（MCP、Vertex AI）はモックし、ユニットテストで検証。E2E テストは MVP 対象外。
 
 ### Lint / Format
 
@@ -312,7 +323,7 @@ support-center/
 - ストリーミングレスポンス
 - ユーザープロフィール / ロール管理
 - 分析 / 利用状況トラッキング
-- CI/CD パイプライン（手動デプロイで運用開始）
+- CD パイプライン（手動デプロイで運用開始、CI は MVP に含む）
 - フロントエンド専用 CDN ホスティング
 - レート制限（IAP + 小規模チームのため不要）
 
