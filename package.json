@@ -1,0 +1,12 @@
+{
+	"name": "support-center",
+	"private": true,
+	"scripts": {
+		"typecheck": "pnpm -r typecheck",
+		"test": "pnpm -r test",
+		"dev": "pnpm --filter backend dev"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "^1.9.4"
+	}
+}
